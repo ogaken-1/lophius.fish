@@ -37,11 +37,11 @@ function __lophius_dotnet_build_config
   switch $source_type
     case csproj
       set source "find . -maxdepth 5 \\( -name .git -o -name node_modules -o -name bin -o -name obj \\) -prune -o -name '*.csproj' -type f -print0"
-      set -a opts $LOPHIUS_DOTNET_PRESET_PROJECT
     case solution
       set source "find . -maxdepth 5 \\( -name .git -o -name node_modules -o -name bin -o -name obj \\) -prune -o \\( -name '*.csproj' -o -name '*.sln' -o -name '*.slnx' \\) -type f -print0"
-      set -a opts $LOPHIUS_DOTNET_PRESET_PROJECT
   end
+
+  set -a opts --no-sort (__lophius_preview_bind) --preview-window=right:50%
 
   set -a opts "--preview=$LOPHIUS_CAT {}"
 

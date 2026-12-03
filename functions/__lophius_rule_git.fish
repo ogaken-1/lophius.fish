@@ -373,26 +373,43 @@ function __lophius_git_build_config
   set -l opts
   set -l transformer ''
 
-  # Set source and transformer based on source_type
+  set -l bind (__lophius_preview_bind)
+  set -l ref_opts \
+    "$bind,ctrl-b:reload(fish -c __lophius_git_source_branch),ctrl-c:reload(fish -c __lophius_git_source_log),ctrl-t:reload(fish -c __lophius_git_source_tag),ctrl-r:reload(fish -c __lophius_git_source_reflog)" \
+    "--preview=
+  switch {1}
+    case '[branch]' '[remote]'
+      git log {2} --decorate --pretty='format:%C(yellow)%h %C(green)%cd %C(reset)%s%C(red)%d %C(cyan)[%an]' --date=iso --graph --color=always
+    case '[switch]'
+      # Try local branch first, then fall back to remote ref
+      git log {2} --decorate --pretty='format:%C(yellow)%h %C(green)%cd %C(reset)%s%C(red)%d %C(cyan)[%an]' --date=iso --graph --color=always 2>/dev/null; or git log (git for-each-ref --format='%(refname:short)' 'refs/remotes/*/{2}' | head -1) --decorate --pretty='format:%C(yellow)%h %C(green)%cd %C(reset)%s%C(red)%d %C(cyan)[%an]' --date=iso --graph --color=always
+    case '[tag]'
+      git log {2} --pretty='format:%C(yellow)%h %C(green)%cd %C(reset)%s%C(red)%d %C(cyan)[%an]' --date=iso --graph --color=always
+    case '[commit]' '[reflog]'
+      git show --color=always {2}
+  end
+" \
+    --preview-window=down
+
   switch $source_type
     case status_file
       set source __lophius_git_source_status
-      set -a opts $LOPHIUS_GIT_PRESET_STATUS
+      set -a opts --multi --no-sort $bind
       set -a opts "--preview=! git diff --exit-code --color=always -- {-1} || ! git diff --exit-code --cached --color=always -- {-1} 2>/dev/null || $LOPHIUS_TREE {-1} 2>/dev/null"
       set transformer __lophius_git_status_to_arg
 
     case ls_file
       set source __lophius_git_source_ls_files
-      set -a opts $LOPHIUS_GIT_PRESET_LS_FILES
+      set -a opts --multi --read0 $bind
       set -a opts "--preview=$LOPHIUS_CAT {}"
 
     case staged_file
       set source __lophius_git_source_staged
-      set -a opts $LOPHIUS_GIT_PRESET_STAGED
+      set -a opts --multi --read0 $bind '--preview=git diff --cached --color=always -- {}'
 
     case modified_file
       set source __lophius_git_source_modified
-      set -a opts $LOPHIUS_GIT_PRESET_MODIFIED
+      set -a opts --multi --read0 $bind '--preview=git diff --color=always -- {}'
 
     case branch
       set source __lophius_git_source_branch
@@ -401,12 +418,12 @@ function __lophius_git_build_config
     case remote_branch
       set source __lophius_git_source_remote_branch
       set transformer __lophius_git_ref_to_arg
-      set -a opts $LOPHIUS_GIT_PRESET_REF_NO_HEADER
+      set -a opts $ref_opts
 
     case switch_branch
       set source __lophius_git_source_switch_branch
       set transformer __lophius_git_ref_to_arg
-      set -a opts $LOPHIUS_GIT_PRESET_REF_NO_HEADER
+      set -a opts $ref_opts
 
     case commit
       set source __lophius_git_source_log
@@ -418,32 +435,29 @@ function __lophius_git_build_config
 
     case stash
       set source __lophius_git_source_stash
-      set -a opts $LOPHIUS_GIT_PRESET_STASH
+      set -a opts $bind '--preview=git show --color=always {1}'
       set transformer __lophius_git_stash_to_arg
 
     case remote
       set source __lophius_git_source_remote
-      set -a opts $LOPHIUS_GIT_PRESET_REMOTE
+      set -a opts $bind
 
     case author
       set source __lophius_git_source_author
-      set -a opts $LOPHIUS_GIT_PRESET_AUTHOR
+      set -a opts $bind "--preview=git --no-pager log --author={} --oneline --color=always --format='%C(green)%h%C(reset) %C(yellow)%ad%C(reset) %s' --date=short | head -n 100"
   end
 
-  # Set opts based on bind_type for ref types (branch, commit, tag)
   switch $source_type
     case branch commit tag
       switch $bind_type
         case ref_full
-          # Full preset with header (shows reload keys)
-          set -a opts $LOPHIUS_GIT_PRESET_REF
+          set -a opts $ref_opts '--header=C-b: branch, C-c: commit, C-t: tag, C-r: reflog'
         case ref_simple
-          # Simple preset: use LOG_SIMPLE for commits, no header for branches/tags
           switch $source_type
             case commit
-              set -a opts $LOPHIUS_GIT_PRESET_LOG_SIMPLE
+              set -a opts --no-sort $bind '--preview=git show --color=always {2}'
             case branch tag
-              set -a opts $LOPHIUS_GIT_PRESET_REF_NO_HEADER
+              set -a opts $ref_opts
           end
       end
   end

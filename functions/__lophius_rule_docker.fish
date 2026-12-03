@@ -110,23 +110,33 @@ function __lophius_docker_build_config
   set -l source
   set -l transformer __lophius_docker_to_arg
   set -l opts
+  set -l bind (__lophius_preview_bind)
+  set -l container_opts --no-sort $bind \
+    '--preview=docker inspect {1} 2>/dev/null | jq -C ".[0] | {Id, Name, Image, State, Mounts: .Mounts[0:3], Ports: .NetworkSettings.Ports}" 2>/dev/null || docker inspect {1}' \
+    --preview-window=right:50%
 
   switch $source_type
     case container
       set source __lophius_docker_source_container
-      set -a opts $LOPHIUS_DOCKER_PRESET_CONTAINER
+      set -a opts $container_opts
     case container_running
       set source __lophius_docker_source_container_running
-      set -a opts $LOPHIUS_DOCKER_PRESET_CONTAINER
+      set -a opts $container_opts
     case image
       set source __lophius_docker_source_image
-      set -a opts $LOPHIUS_DOCKER_PRESET_IMAGE
+      set -a opts --no-sort $bind \
+        '--preview=docker inspect {1} 2>/dev/null | jq -C ".[0] | {Id, RepoTags, Size, Created, Architecture, Os}" 2>/dev/null || docker inspect {1}' \
+        --preview-window=right:50%
     case volume
       set source __lophius_docker_source_volume
-      set -a opts $LOPHIUS_DOCKER_PRESET_VOLUME
+      set -a opts $bind \
+        '--preview=docker volume inspect {1} 2>/dev/null | jq -C ".[0]" 2>/dev/null || docker volume inspect {1}' \
+        --preview-window=right:40%
     case network
       set source __lophius_docker_source_network
-      set -a opts $LOPHIUS_DOCKER_PRESET_NETWORK
+      set -a opts $bind \
+        '--preview=docker network inspect {1} 2>/dev/null | jq -C ".[0] | {Name, Driver, Scope, IPAM, Containers}" 2>/dev/null || docker network inspect {1}' \
+        --preview-window=right:40%
   end
 
   # Add multi option if needed

@@ -1,3 +1,4 @@
+source (status dirname)/../functions/__lophius_preview_bind.fish
 source (status dirname)/../functions/__lophius_current_cmd.fish
 source (status dirname)/../functions/__lophius_run_rule.fish
 for rule in git cd kill dotnet docker

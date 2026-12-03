@@ -2,6 +2,7 @@
 # The function outputs null-separated: source, transformer, then opts
 # Arguments: source_type multi bind_type prompt
 
+source (status dirname)/../functions/__lophius_preview_bind.fish
 source (status dirname)/../functions/__lophius_rule_git.fish
 source (status dirname)/../conf.d/lophius.fish
 

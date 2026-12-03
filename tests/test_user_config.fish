@@ -1,3 +1,4 @@
+source (status dirname)/../functions/__lophius_preview_bind.fish
 source (status dirname)/../functions/__lophius_rule_git.fish
 source (status dirname)/../functions/__lophius_rule_dotnet.fish
 
