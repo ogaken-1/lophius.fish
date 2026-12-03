@@ -145,6 +145,7 @@ set -g LOPHIUS_DOTNET_PRESET_PROJECT \
   --preview-window=right:50%
 
 if [ -z "$LOPHIUS_NO_DEFAULT_BINDING" ]
-  bind tab lophius
+  bind -M default tab lophius
+  bind -M insert tab lophius
 end
 

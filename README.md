@@ -88,7 +88,8 @@ set -U LOPHIUS_NO_DEFAULT_BINDING 1
 Alternatively, override the binding in `config.fish`, which runs after `conf.d`:
 
 ```fish
-bind tab complete
+bind -M default tab complete
+bind -M insert tab complete
 ```
 
 ## Acknowledgments
