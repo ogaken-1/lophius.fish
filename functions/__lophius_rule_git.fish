@@ -465,7 +465,7 @@ function __lophius_git_build_config
 end
 
 function __lophius_rule_git
-  set -l cmd (commandline)
+  set -l cmd (commandline -pc | string trim -l)
 
   # Parse commandline to get completion metadata
   set -l parse_result (__lophius_git_parse_cmdline $cmd)
