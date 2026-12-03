@@ -1,17 +1,6 @@
 # lophius.fish
 # ref: ../conf.d/lophius.fish
 
-function __lophius_load_rules
-  set -g __lophius_rules_loaded && return
-  set -g __lophius_rules_loaded 1
-
-  for dir in $fish_function_path
-    for file in $dir/__lophius_rule_*.fish
-      test -f $file && source $file
-    end
-  end
-end
-
 function __lophius_run
   set -l source $argv[1]
   set -l transformer $argv[2]
@@ -61,8 +50,6 @@ function lophius
     commandline -f complete
     return
   end
-
-  __lophius_load_rules
 
   for func in (functions -a | string match '__lophius_rule_*')
     if $func
