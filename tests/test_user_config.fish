@@ -19,7 +19,7 @@ set -g LOPHIUS_TREE 'eza -T'
 ) = '--preview=bat --plain {}'
 
 @test "git status_file preview uses LOPHIUS_TREE set after conf.d" (
-  _preview_of __lophius_git_build_config status_file true file 'p> ' | string match -q -- '*|| eza -T {-1} 2>/dev/null'
+  _preview_of __lophius_git_build_config status_file true file 'p> ' | string match -q -- '*eza -T {-1}*'
 ) $status -eq 0
 
 @test "dotnet csproj preview uses LOPHIUS_CAT set after conf.d" (

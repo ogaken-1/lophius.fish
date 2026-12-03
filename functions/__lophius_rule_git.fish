@@ -395,7 +395,7 @@ function __lophius_git_build_config
     case status_file
       set source __lophius_git_source_status
       set -a opts --multi --no-sort $bind
-      set -a opts "--preview=! git diff --exit-code --color=always -- {-1} || ! git diff --exit-code --cached --color=always -- {-1} 2>/dev/null || $LOPHIUS_TREE {-1} 2>/dev/null"
+      set -a opts "--preview=test -d {-1} && $LOPHIUS_TREE {-1} 2>/dev/null || ls -A {-1}/ 2>/dev/null || ! git diff --exit-code --color=always -- {-1} || ! git diff --exit-code --cached --color=always -- {-1} 2>/dev/null || $LOPHIUS_CAT {-1}"
       set transformer __lophius_git_status_to_arg
 
     case ls_file
