@@ -45,12 +45,10 @@ function __lophius_fallback_complete
   end
   set -- tabstop (math $tabstop + 4)
 
-  # Pipe candidates through fzf with --print0 --expect for NUL-delimited output
-  # Result format: key\0selection1\0selection2\0...
   set -l -- result (string collect -- $list \
-    | fzf $LOPHIUS_COMMON_OPTS --multi --print0 --expect=alt-enter \
+    | fzf $LOPHIUS_COMMON_OPTS --multi --print0 \
         --delimiter="\t" --tabstop=$tabstop --no-multi-line --wrap-sign=\t"↳ " \
-    | __lophius_fallback_parse_result)
+    | string split0)
 
   if test -n "$result"
     # Extract first tab-delimited field (completion text without description)

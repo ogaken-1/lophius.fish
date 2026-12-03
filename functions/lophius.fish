@@ -27,10 +27,6 @@ function __lophius_run
     set selections (eval $source | fzf $LOPHIUS_COMMON_OPTS $opts | string split0)
   end
 
-  # first element is typed key (--expect)
-  set -l key $selections[1]
-  set -e selections[1]
-
   if [ (count $selections) -eq 0 ]
     commandline -f repaint
     return

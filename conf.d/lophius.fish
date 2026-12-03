@@ -37,7 +37,6 @@ set -g LOPHIUS_GIT_REF_BIND "ctrl-d:preview-half-page-down,ctrl-u:preview-half-p
 # === Common Options
 set -g LOPHIUS_COMMON_OPTS \
   --ansi \
-  --expect=alt-enter \
   --height='80%' \
   --print0 \
   --no-separator \
