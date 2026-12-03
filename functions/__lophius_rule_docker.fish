@@ -11,103 +11,101 @@ end
 
 # === Parser ===
 # Parse commandline and return completion metadata
-# Output format: source_type\tmulti\tbind_type\tprompt
+# Output format: source_type\tmulti\tprompt
 # source_type: container, container_running, image, volume, network
 # multi: true or false
-# bind_type: default
 # Outputs nothing if no match found
 function __lophius_docker_parse_cmdline
   set -l cmd $argv[1]
 
   # docker exec (running containers only)
   if string match -rq '^docker exec(?: .*)? $' -- $cmd
-    printf '%s\t%s\t%s\t%s\n' container_running false default 'Docker Exec> '
+    printf '%s\t%s\t%s\n' container_running false 'Docker Exec> '
 
   # docker stop/restart/kill (running containers, multi)
   else if string match -rq '^docker (?:stop|restart|kill)(?: .*)? $' -- $cmd
-    printf '%s\t%s\t%s\t%s\n' container_running true default 'Docker Container> '
+    printf '%s\t%s\t%s\n' container_running true 'Docker Container> '
 
   # docker start (stopped containers, multi) - use all containers
   else if string match -rq '^docker start(?: .*)? $' -- $cmd
-    printf '%s\t%s\t%s\t%s\n' container true default 'Docker Start> '
+    printf '%s\t%s\t%s\n' container true 'Docker Start> '
 
   # docker rm (all containers, multi)
   else if string match -rq '^docker rm(?: .*)? $' -- $cmd
     and not string match -rq '^docker rmi ' -- $cmd
-    printf '%s\t%s\t%s\t%s\n' container true default 'Docker RM> '
+    printf '%s\t%s\t%s\n' container true 'Docker RM> '
 
   # docker logs (all containers for history)
   else if string match -rq '^docker logs(?: .*)? $' -- $cmd
-    printf '%s\t%s\t%s\t%s\n' container false default 'Docker Logs> '
+    printf '%s\t%s\t%s\n' container false 'Docker Logs> '
 
   # docker attach/top/stats (running containers)
   else if string match -rq '^docker (?:attach|top|stats)(?: .*)? $' -- $cmd
-    printf '%s\t%s\t%s\t%s\n' container_running false default 'Docker Container> '
+    printf '%s\t%s\t%s\n' container_running false 'Docker Container> '
 
   # docker pause/unpause (running containers, multi)
   else if string match -rq '^docker (?:pause|unpause)(?: .*)? $' -- $cmd
-    printf '%s\t%s\t%s\t%s\n' container_running true default 'Docker Container> '
+    printf '%s\t%s\t%s\n' container_running true 'Docker Container> '
 
   # docker inspect (containers - could also be images, default to container)
   else if string match -rq '^docker inspect(?: .*)? $' -- $cmd
-    printf '%s\t%s\t%s\t%s\n' container true default 'Docker Inspect> '
+    printf '%s\t%s\t%s\n' container true 'Docker Inspect> '
 
   # docker cp (all containers)
   else if string match -rq '^docker cp(?: .*)? $' -- $cmd
-    printf '%s\t%s\t%s\t%s\n' container false default 'Docker CP> '
+    printf '%s\t%s\t%s\n' container false 'Docker CP> '
 
   # docker run (images)
   else if string match -rq '^docker run(?: .*)? $' -- $cmd
-    printf '%s\t%s\t%s\t%s\n' image false default 'Docker Run> '
+    printf '%s\t%s\t%s\n' image false 'Docker Run> '
 
   # docker rmi (images, multi)
   else if string match -rq '^docker rmi(?: .*)? $' -- $cmd
-    printf '%s\t%s\t%s\t%s\n' image true default 'Docker RMI> '
+    printf '%s\t%s\t%s\n' image true 'Docker RMI> '
 
   # docker tag (images)
   else if string match -rq '^docker tag(?: .*)? $' -- $cmd
-    printf '%s\t%s\t%s\t%s\n' image false default 'Docker Tag> '
+    printf '%s\t%s\t%s\n' image false 'Docker Tag> '
 
   # docker push/save/history (images)
   else if string match -rq '^docker (?:push|save|history)(?: .*)? $' -- $cmd
-    printf '%s\t%s\t%s\t%s\n' image false default 'Docker Image> '
+    printf '%s\t%s\t%s\n' image false 'Docker Image> '
 
   # docker create (images)
   else if string match -rq '^docker create(?: .*)? $' -- $cmd
-    printf '%s\t%s\t%s\t%s\n' image false default 'Docker Create> '
+    printf '%s\t%s\t%s\n' image false 'Docker Create> '
 
   # docker volume rm (volumes, multi)
   else if string match -rq '^docker volume rm(?: .*)? $' -- $cmd
-    printf '%s\t%s\t%s\t%s\n' volume true default 'Docker Volume RM> '
+    printf '%s\t%s\t%s\n' volume true 'Docker Volume RM> '
 
   # docker volume inspect (volumes, multi)
   else if string match -rq '^docker volume inspect(?: .*)? $' -- $cmd
-    printf '%s\t%s\t%s\t%s\n' volume true default 'Docker Volume> '
+    printf '%s\t%s\t%s\n' volume true 'Docker Volume> '
 
   # docker network rm (networks, multi)
   else if string match -rq '^docker network rm(?: .*)? $' -- $cmd
-    printf '%s\t%s\t%s\t%s\n' network true default 'Docker Network RM> '
+    printf '%s\t%s\t%s\n' network true 'Docker Network RM> '
 
   # docker network inspect (networks)
   else if string match -rq '^docker network inspect(?: .*)? $' -- $cmd
-    printf '%s\t%s\t%s\t%s\n' network true default 'Docker Network> '
+    printf '%s\t%s\t%s\n' network true 'Docker Network> '
 
   # docker network connect/disconnect (first arg is network)
   else if string match -rq '^docker network (?:connect|disconnect)(?: .*)? $' -- $cmd
-    printf '%s\t%s\t%s\t%s\n' network false default 'Docker Network> '
+    printf '%s\t%s\t%s\n' network false 'Docker Network> '
 
   end
 end
 
 # === Config Builder ===
 # Build fzf configuration for docker completion
-# Arguments: source_type multi bind_type prompt
+# Arguments: source_type multi prompt
 # Output: null-separated values: source, transformer, opts...
 function __lophius_docker_build_config
   set -l source_type $argv[1]
   set -l multi $argv[2]
-  set -l bind_type $argv[3]
-  set -l prompt $argv[4]
+  set -l prompt $argv[3]
 
   set -l source
   set -l transformer __lophius_docker_to_arg
