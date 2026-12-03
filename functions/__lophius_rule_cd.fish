@@ -7,7 +7,7 @@
 # Copyright (c) 2021 Yuki Yano
 
 function __lophius_rule_cd
-  set -l cmd (commandline -pc | string trim -l)
+  set -l cmd (__lophius_current_cmd)
   if string match -rq '^cd $' -- $cmd
     __lophius_run \
       "find . -maxdepth 5 -path '*/.git' -prune -o -type d -print0" \

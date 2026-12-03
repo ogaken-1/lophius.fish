@@ -7,7 +7,7 @@
 # Copyright (c) 2021 Yuki Yano
 
 function __lophius_rule_kill
-  set -l cmd (commandline -pc | string trim -l)
+  set -l cmd (__lophius_current_cmd)
 
   # kill PID
   if string match -rq '^kill( .*)? $' -- $cmd

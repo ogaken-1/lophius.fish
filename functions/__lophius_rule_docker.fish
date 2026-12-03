@@ -144,7 +144,7 @@ function __lophius_docker_build_config
 end
 
 function __lophius_rule_docker
-  set -l cmd (commandline -pc | string trim -l)
+  set -l cmd (__lophius_current_cmd)
 
   # Parse commandline to get completion metadata
   set -l parse_result (__lophius_docker_parse_cmdline $cmd)
