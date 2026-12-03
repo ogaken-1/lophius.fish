@@ -77,10 +77,18 @@ Press `?` to toggle preview in fzf.
 
 ## Configuration
 
-Set `LOPHIUS_NO_DEFAULT_BINDING` to disable the default Tab binding:
+Set `LOPHIUS_NO_DEFAULT_BINDING` as a universal variable to disable the default Tab binding.
+It must be universal because fish sources `conf.d` before `config.fish`, so a global set in `config.fish` comes too late.
+Run this once:
 
 ```fish
-set -g LOPHIUS_NO_DEFAULT_BINDING 1
+set -U LOPHIUS_NO_DEFAULT_BINDING 1
+```
+
+Alternatively, override the binding in `config.fish`, which runs after `conf.d`:
+
+```fish
+bind tab complete
 ```
 
 ## Acknowledgments
