@@ -73,6 +73,6 @@ function __lophius_rule_dotnet
   set -l transformer $config_output[2]
   set -l opts $config_output[3..]
 
-  __lophius_run "$source" "$transformer" $LOPHIUS_COMMON_OPTS $opts
+  __lophius_run "$source" "$transformer" $opts
   return 0
 end

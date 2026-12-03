@@ -167,7 +167,7 @@ function __lophius_rule_docker
   # First element is source, second is transformer, rest are opts
   set -l source $config_output[1]
   set -l transformer $config_output[2]
-  set -l opts $LOPHIUS_COMMON_OPTS $config_output[3..]
+  set -l opts $config_output[3..]
 
   __lophius_run "$source" "$transformer" $opts
   return 0
