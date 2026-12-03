@@ -11,9 +11,9 @@ function __lophius_run
   # Check if source is a function, if so call directly, otherwise eval
   set -l selections
   if functions -q $source
-    set selections ($source | fzf $LOPHIUS_COMMON_OPTS $opts | string split0)
+    set selections ($source | __lophius_fzf $opts | string split0)
   else
-    set selections (eval $source | fzf $LOPHIUS_COMMON_OPTS $opts | string split0)
+    set selections (eval $source | __lophius_fzf $opts | string split0)
   end
 
   if [ (count $selections) -eq 0 ]

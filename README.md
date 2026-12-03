@@ -92,6 +92,27 @@ bind -M default tab complete
 bind -M insert tab complete
 ```
 
+### Appearance
+
+lophius respects your fzf configuration (`FZF_DEFAULT_OPTS` and `FZF_DEFAULT_OPTS_FILE`).
+Its own defaults (`--height=80% --border=rounded`, etc.) apply only where your configuration says nothing.
+
+To pass options to fzf only when it is opened by lophius, set `LOPHIUS_COMMON_OPTS` in `config.fish`:
+
+```fish
+set -g LOPHIUS_COMMON_OPTS --height=40% --layout=reverse
+```
+
+### Preview commands
+
+`LOPHIUS_CAT` (default `cat`) previews files in git and dotnet completion.
+`LOPHIUS_TREE` (default `tree`) previews untracked directories in git file completion:
+
+```fish
+set -g LOPHIUS_CAT 'bat --color=always --plain'
+set -g LOPHIUS_TREE 'eza -T --color=always'
+```
+
 ## Acknowledgments
 
 - [zeno.zsh](https://github.com/yuki-yano/zeno.zsh) by [@yuki-yano](https://github.com/yuki-yano) - Original implementation for zsh

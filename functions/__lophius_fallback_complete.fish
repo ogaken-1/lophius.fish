@@ -28,7 +28,7 @@ function __lophius_fallback_complete
 
   # Calculate tabstop for description alignment
   # Adapted from junegunn/fzf shell/completion.fish (lines 119-133)
-  if set -l -- tabstop (string match -rga -- '--tabstop[= ](?:0*)([1-9]\\d+|[4-9])' "$FZF_DEFAULT_OPTS")[-1]
+  if set -l -- tabstop (string match -rga -- '--tabstop[= ](?:0*)([1-9]\\d+|[4-9])' "$(__lophius_fzf_default_opts) $LOPHIUS_COMMON_OPTS")[-1]
     set -- tabstop (math $tabstop - 4)
   else
     set -- tabstop 4
@@ -43,7 +43,7 @@ function __lophius_fallback_complete
   set -- tabstop (math $tabstop + 4)
 
   set -l -- result (string collect -- $list \
-    | fzf $LOPHIUS_COMMON_OPTS --multi --print0 \
+    | __lophius_fzf --multi \
         --delimiter="\t" --tabstop=$tabstop --no-multi-line --wrap-sign=\t"↳ " \
     | string split0)
 
