@@ -43,6 +43,8 @@ function __lophius_dotnet_build_config
       set -a opts $LOPHIUS_DOTNET_PRESET_PROJECT
   end
 
+  set -a opts "--preview=$LOPHIUS_CAT {}"
+
   # Add prompt and read0
   set -a opts --prompt=$prompt
   set -a opts --read0

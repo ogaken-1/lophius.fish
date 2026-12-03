@@ -7,12 +7,10 @@
 # See LICENSE file for full license information
 
 # === User Configuration ===
-set -g LOPHIUS_CAT 'cat'
-set -g LOPHIUS_TREE 'tree'
+set -q LOPHIUS_CAT; or set -g LOPHIUS_CAT 'cat'
+set -q LOPHIUS_TREE; or set -g LOPHIUS_TREE 'tree'
 
 # === Preview Commands ===
-set -g LOPHIUS_GIT_STATUS_PREVIEW "! git diff --exit-code --color=always -- {-1} || ! git diff --exit-code --cached --color=always -- {-1} 2>/dev/null || $LOPHIUS_TREE {-1} 2>/dev/null"
-set -g LOPHIUS_GIT_LS_FILES_PREVIEW "$LOPHIUS_CAT {}"
 set -g LOPHIUS_GIT_STAGED_PREVIEW 'git diff --cached --color=always -- {}'
 set -g LOPHIUS_GIT_MODIFIED_PREVIEW 'git diff --color=always -- {}'
 set -g LOPHIUS_GIT_LOG_PREVIEW 'git show --color=always {2}'
@@ -56,13 +54,11 @@ set -g LOPHIUS_GIT_REF_HEADER_NO_COMMIT 'C-b: branch, C-t: tag, C-r: reflog'
 # === Preset Options ===
 set -g LOPHIUS_GIT_PRESET_STATUS \
   --multi --no-sort \
-  --bind=$LOPHIUS_GIT_DEFAULT_BIND \
-  --preview=$LOPHIUS_GIT_STATUS_PREVIEW
+  --bind=$LOPHIUS_GIT_DEFAULT_BIND
 
 set -g LOPHIUS_GIT_PRESET_LS_FILES \
   --multi --read0 \
-  --bind=$LOPHIUS_GIT_DEFAULT_BIND \
-  --preview=$LOPHIUS_GIT_LS_FILES_PREVIEW
+  --bind=$LOPHIUS_GIT_DEFAULT_BIND
 
 set -g LOPHIUS_GIT_PRESET_STAGED \
   --multi --read0 \
@@ -139,9 +135,6 @@ set -g LOPHIUS_DOCKER_PRESET_NETWORK \
 # Dotnet Configuration
 # ============================================================
 
-# === Dotnet Preview Commands ===
-set -g LOPHIUS_DOTNET_PROJECT_PREVIEW "$LOPHIUS_CAT {}"
-
 # === Dotnet Key Bindings ===
 set -g LOPHIUS_DOTNET_DEFAULT_BIND 'ctrl-d:preview-half-page-down,ctrl-u:preview-half-page-up,?:toggle-preview'
 
@@ -149,7 +142,6 @@ set -g LOPHIUS_DOTNET_DEFAULT_BIND 'ctrl-d:preview-half-page-down,ctrl-u:preview
 set -g LOPHIUS_DOTNET_PRESET_PROJECT \
   --no-sort \
   --bind=$LOPHIUS_DOTNET_DEFAULT_BIND \
-  --preview=$LOPHIUS_DOTNET_PROJECT_PREVIEW \
   --preview-window=right:50%
 
 if [ -z "$LOPHIUS_NO_DEFAULT_BINDING" ]

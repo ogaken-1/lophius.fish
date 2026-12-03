@@ -378,11 +378,13 @@ function __lophius_git_build_config
     case status_file
       set source __lophius_git_source_status
       set -a opts $LOPHIUS_GIT_PRESET_STATUS
+      set -a opts "--preview=! git diff --exit-code --color=always -- {-1} || ! git diff --exit-code --cached --color=always -- {-1} 2>/dev/null || $LOPHIUS_TREE {-1} 2>/dev/null"
       set transformer __lophius_git_status_to_arg
 
     case ls_file
       set source __lophius_git_source_ls_files
       set -a opts $LOPHIUS_GIT_PRESET_LS_FILES
+      set -a opts "--preview=$LOPHIUS_CAT {}"
 
     case staged_file
       set source __lophius_git_source_staged

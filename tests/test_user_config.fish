@@ -1,0 +1,33 @@
+source (status dirname)/../functions/__lophius_rule_git.fish
+source (status dirname)/../functions/__lophius_rule_dotnet.fish
+
+function _preview_of
+  $argv | string split0 | string match -e -- --preview=
+end
+
+set -g LOPHIUS_CAT 'before-cat'
+source (status dirname)/../conf.d/lophius.fish
+
+@test "LOPHIUS_CAT set before conf.d survives sourcing" "$LOPHIUS_CAT" = before-cat
+
+set -g LOPHIUS_CAT 'bat --plain'
+set -g LOPHIUS_TREE 'eza -T'
+
+@test "git ls_file preview uses LOPHIUS_CAT set after conf.d" (
+  _preview_of __lophius_git_build_config ls_file true file 'p> '
+) = '--preview=bat --plain {}'
+
+@test "git status_file preview uses LOPHIUS_TREE set after conf.d" (
+  _preview_of __lophius_git_build_config status_file true file 'p> ' | string match -q -- '*|| eza -T {-1} 2>/dev/null'
+) $status -eq 0
+
+@test "dotnet csproj preview uses LOPHIUS_CAT set after conf.d" (
+  _preview_of __lophius_dotnet_build_config csproj 'p> '
+) = '--preview=bat --plain {}'
+
+@test "dotnet solution preview uses LOPHIUS_CAT set after conf.d" (
+  _preview_of __lophius_dotnet_build_config solution 'p> '
+) = '--preview=bat --plain {}'
+
+set -e LOPHIUS_CAT LOPHIUS_TREE
+functions -e _preview_of
