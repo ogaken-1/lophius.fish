@@ -1,5 +1,6 @@
 source (status dirname)/../functions/__lophius_current_cmd.fish
-for rule in git cd kill dotnet
+source (status dirname)/../functions/__lophius_run_rule.fish
+for rule in git cd kill dotnet docker
   source (status dirname)/../functions/__lophius_rule_$rule.fish
 end
 
@@ -45,6 +46,26 @@ end
 @test "kill rule fires after 'sudo' with a flag" (_rule_fires 'sudo -E kill ' 'sudo -E kill ' __lophius_rule_kill) = 1
 @test "kill rule fires after 'doas'" (_rule_fires 'doas kill ' 'doas kill ' __lophius_rule_kill) = 1
 @test "git rule does not fire for a command merely named like a prefix" (_rule_fires 'sudoedit git add ' 'sudoedit git add ' __lophius_rule_git) = 0
+
+function docker
+  return 1
+end
+@test "docker rule falls through when docker is inaccessible" (_rule_fires 'docker stop ' 'docker stop ' __lophius_rule_docker) = 0
+function docker
+  return 0
+end
+@test "docker rule fires when docker is accessible" (_rule_fires 'docker stop ' 'docker stop ' __lophius_rule_docker) = 1
+functions -e docker
+
+function __lophius_run
+  set -g _lophius_test_ran 1
+  return 1
+end
+@test "matched rule claims Tab even if fzf fails" (
+  function commandline; echo 'git add '; end
+  __lophius_rule_git
+) $status -eq 0
+functions -e commandline
 
 functions -e _rule_fires __lophius_run
 set -e _lophius_test_full _lophius_test_process _lophius_test_ran

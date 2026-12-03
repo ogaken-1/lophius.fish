@@ -54,25 +54,5 @@ function __lophius_dotnet_build_config
 end
 
 function __lophius_rule_dotnet
-  set -l cmd (__lophius_current_cmd)
-
-  # Parse commandline to get completion metadata
-  set -l parse_result (__lophius_dotnet_parse_cmdline $cmd)
-  test -z "$parse_result" && return 1
-
-  # Split result into source_type and prompt
-  set -l parts (string split \t $parse_result)
-  set -l source_type $parts[1]
-  set -l prompt $parts[2]
-
-  # Build configuration and parse null-separated output
-  set -l config_output (__lophius_dotnet_build_config $source_type $prompt | string split0)
-
-  # First element is source, second is transformer, rest are opts
-  set -l source $config_output[1]
-  set -l transformer $config_output[2]
-  set -l opts $config_output[3..]
-
-  __lophius_run "$source" "$transformer" $opts
-  return 0
+  __lophius_run_rule dotnet
 end
