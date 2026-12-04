@@ -1,6 +1,7 @@
 source (status dirname)/../functions/__lophius_preview_bind.fish
 source (status dirname)/../functions/__lophius_rule_git.fish
 source (status dirname)/../functions/__lophius_rule_dotnet.fish
+set -g fish_function_path (status dirname)/../functions $fish_function_path
 
 function _preview_of
   $argv | string split0 | string match -e -- --preview=

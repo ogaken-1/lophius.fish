@@ -2,6 +2,7 @@ source (status dirname)/../functions/__lophius_preview_bind.fish
 source (status dirname)/../functions/__lophius_current_cmd.fish
 source (status dirname)/../functions/__lophius_normalize_cmd.fish
 source (status dirname)/../functions/__lophius_run_rule.fish
+set -g fish_function_path (status dirname)/../functions $fish_function_path
 for rule in git cd kill dotnet docker
   source (status dirname)/../functions/__lophius_rule_$rule.fish
 end

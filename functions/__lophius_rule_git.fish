@@ -375,7 +375,7 @@ function __lophius_git_build_config
 
   set -l bind (__lophius_preview_bind)
   set -l ref_opts \
-    "$bind,ctrl-b:reload(fish -c __lophius_git_source_branch),ctrl-c:reload(fish -c __lophius_git_source_log),ctrl-t:reload(fish -c __lophius_git_source_tag),ctrl-r:reload(fish -c __lophius_git_source_reflog)" \
+    "$bind,ctrl-b:reload("(__lophius_fish_c __lophius_git_source_branch)"),ctrl-c:reload("(__lophius_fish_c __lophius_git_source_log)"),ctrl-t:reload("(__lophius_fish_c __lophius_git_source_tag)"),ctrl-r:reload("(__lophius_fish_c __lophius_git_source_reflog)")" \
     "--preview=
   switch {1}
     case '[branch]' '[remote]'

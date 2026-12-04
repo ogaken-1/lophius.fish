@@ -4,6 +4,7 @@
 
 source (status dirname)/../functions/__lophius_preview_bind.fish
 source (status dirname)/../functions/__lophius_rule_git.fish
+set -g fish_function_path (status dirname)/../functions $fish_function_path
 source (status dirname)/../conf.d/lophius.fish
 
 # Helper function to parse build_config output
