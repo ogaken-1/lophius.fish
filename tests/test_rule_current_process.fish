@@ -1,5 +1,6 @@
 source (status dirname)/../functions/__lophius_preview_bind.fish
 source (status dirname)/../functions/__lophius_current_cmd.fish
+source (status dirname)/../functions/__lophius_normalize_cmd.fish
 source (status dirname)/../functions/__lophius_run_rule.fish
 for rule in git cd kill dotnet docker
   source (status dirname)/../functions/__lophius_rule_$rule.fish
@@ -9,16 +10,18 @@ function __lophius_run
   set -g _lophius_test_ran 1
 end
 
-# $argv[1]: what `commandline` returns, $argv[2]: what `commandline -pc` returns
+# $argv[1]: what `commandline` returns, $argv[2]: the current process up to the cursor
 function _rule_fires
   set -g _lophius_test_full $argv[1]
   set -g _lophius_test_process $argv[2]
   set -g _lophius_test_ran 0
   function commandline
-    if test "$argv" = -pc
-      printf '%s\n' $_lophius_test_process
-    else
-      printf '%s\n' $_lophius_test_full
+    switch "$argv"
+      case "-pc --tokens-expanded"
+        string split -n " " -- $_lophius_test_process
+      case -t
+      case "*"
+        printf '%s\n' $_lophius_test_full
     end
   end
   $argv[3] >/dev/null
@@ -63,7 +66,10 @@ function __lophius_run
   return 1
 end
 @test "matched rule claims Tab even if fzf fails" (
-  function commandline; echo 'git add '; end
+  set -g _lophius_test_process 'git add '
+  function commandline
+    test "$argv" = "-pc --tokens-expanded"; and string split -n " " -- $_lophius_test_process
+  end
   __lophius_rule_git
 ) $status -eq 0
 functions -e commandline
