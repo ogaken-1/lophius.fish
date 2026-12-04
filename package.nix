@@ -1,7 +1,5 @@
 {
   buildFishPlugin,
-  fzf,
-  tree,
   lib,
 }:
 let
@@ -10,11 +8,6 @@ in
 buildFishPlugin {
   pname = "lophius";
   version = "0.7.0";
-
-  inputs = [
-    fzf
-    tree
-  ];
 
   src = fs.toSource {
     root = ./.;
