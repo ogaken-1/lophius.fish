@@ -7,7 +7,7 @@ let
 in
 buildFishPlugin {
   pname = "lophius";
-  version = "0.7.0";
+  version = "0.8.0";
 
   src = fs.toSource {
     root = ./.;
