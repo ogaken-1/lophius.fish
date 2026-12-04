@@ -41,7 +41,7 @@ function __lophius_dotnet_build_config
       set source "find . -maxdepth 5 \\( -name .git -o -name node_modules -o -name bin -o -name obj \\) -prune -o \\( -name '*.csproj' -o -name '*.sln' -o -name '*.slnx' \\) -type f -print0"
   end
 
-  set -a opts --no-sort (__lophius_preview_bind) --preview-window=right:50%
+  set -a opts --no-sort (__lophius_preview_bind)
 
   set -a opts "--preview=$LOPHIUS_CAT {}"
 

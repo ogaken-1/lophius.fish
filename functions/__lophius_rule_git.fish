@@ -388,8 +388,7 @@ function __lophius_git_build_config
     case '[commit]' '[reflog]'
       git show --color=always {2} | $LOPHIUS_DIFF_PAGER
   end
-" \
-    --preview-window=down
+"
 
   switch $source_type
     case status_file
