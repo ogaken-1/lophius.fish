@@ -12,7 +12,7 @@
 source (status dirname)/../conf.d/lophius.fish
 
 # Add functions directory to fish_function_path for autoloading
-set -g fish_function_path (status dirname)/../functions $fish_function_path
+set -g fish_function_path (path resolve (status dirname)/../functions) $fish_function_path
 
 # ============================================================
 # Helper functions

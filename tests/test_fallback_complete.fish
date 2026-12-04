@@ -1,6 +1,6 @@
 source (status dirname)/../functions/__lophius_fzf_default_opts.fish
 source (status dirname)/../functions/__lophius_fallback_complete.fish
-set -g fish_function_path (status dirname)/../functions $fish_function_path
+set -g fish_function_path (path resolve (status dirname)/../functions) $fish_function_path
 
 @test "__lophius_fallback_complete is defined" (functions -q __lophius_fallback_complete) $status -eq 0
 

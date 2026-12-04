@@ -1,6 +1,6 @@
 source (status dirname)/../functions/__lophius_fzf_default_opts.fish
 source (status dirname)/../functions/__lophius_fallback_complete.fish
-set -g fish_function_path (status dirname)/../functions $fish_function_path
+set -g fish_function_path (path resolve (status dirname)/../functions) $fish_function_path
 
 function commandline
   contains -- -pc $argv; and echo foo

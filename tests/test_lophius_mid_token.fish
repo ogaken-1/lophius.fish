@@ -1,6 +1,11 @@
 # Test that lophius falls back to native completion when cursor is mid-token
 
 source (status dirname)/../functions/lophius.fish
+set -g fish_function_path (path resolve (status dirname)/../functions) $fish_function_path
+
+function __lophius_fzf
+  true
+end
 
 # Helper: override commandline to simulate mid-token state
 # Records the argument passed to 'commandline -f' to verify which completion is triggered
