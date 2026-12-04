@@ -386,7 +386,7 @@ function __lophius_git_build_config
     case '[tag]'
       git log {2} --pretty='format:%C(yellow)%h %C(green)%cd %C(reset)%s%C(red)%d %C(cyan)[%an]' --date=iso --graph --color=always
     case '[commit]' '[reflog]'
-      git show --color=always {2}
+      git show --color=always {2} | $LOPHIUS_DIFF_PAGER
   end
 " \
     --preview-window=down
@@ -395,7 +395,7 @@ function __lophius_git_build_config
     case status_file
       set source __lophius_git_source_status
       set -a opts --multi --no-sort $bind
-      set -a opts "--preview=test -d {-1} && $LOPHIUS_TREE {-1} 2>/dev/null || ls -A {-1}/ 2>/dev/null || ! git diff --exit-code --color=always -- {-1} || ! git diff --exit-code --cached --color=always -- {-1} 2>/dev/null || $LOPHIUS_CAT {-1}"
+      set -a opts "--preview=test -d {-1} && $LOPHIUS_TREE {-1} 2>/dev/null || ls -A {-1}/ 2>/dev/null || git diff --color=always -- {-1} | $LOPHIUS_DIFF_PAGER | grep ^ || git diff --cached --color=always -- {-1} 2>/dev/null | $LOPHIUS_DIFF_PAGER | grep ^ || $LOPHIUS_CAT {-1}"
       set transformer __lophius_git_status_to_arg
 
     case ls_file
@@ -405,11 +405,11 @@ function __lophius_git_build_config
 
     case staged_file
       set source __lophius_git_source_staged
-      set -a opts --multi --read0 $bind '--preview=git diff --cached --color=always -- {}'
+      set -a opts --multi --read0 $bind "--preview=git diff --cached --color=always -- {} | $LOPHIUS_DIFF_PAGER"
 
     case modified_file
       set source __lophius_git_source_modified
-      set -a opts --multi --read0 $bind '--preview=git diff --color=always -- {}'
+      set -a opts --multi --read0 $bind "--preview=git diff --color=always -- {} | $LOPHIUS_DIFF_PAGER"
 
     case branch
       set source __lophius_git_source_branch
@@ -435,7 +435,7 @@ function __lophius_git_build_config
 
     case stash
       set source __lophius_git_source_stash
-      set -a opts $bind '--preview=git show --color=always {1}'
+      set -a opts $bind "--preview=git show --color=always {1} | $LOPHIUS_DIFF_PAGER"
       set transformer __lophius_git_stash_to_arg
 
     case remote
@@ -455,7 +455,7 @@ function __lophius_git_build_config
         case ref_simple
           switch $source_type
             case commit
-              set -a opts --no-sort $bind '--preview=git show --color=always {2}'
+              set -a opts --no-sort $bind "--preview=git show --color=always {2} | $LOPHIUS_DIFF_PAGER"
             case branch tag
               set -a opts $ref_opts
           end

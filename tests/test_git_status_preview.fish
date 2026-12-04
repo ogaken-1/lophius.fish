@@ -17,6 +17,7 @@ touch untracked_dir/x
 
 set -g LOPHIUS_CAT 'echo CAT'
 set -g LOPHIUS_TREE 'echo TREE'
+set -g LOPHIUS_DIFF_PAGER cat
 set -g _preview (__lophius_git_build_config status_file true file 'p> ' | string split0 | string replace -rf -- '^--preview=' '')
 
 function _preview_with
@@ -35,6 +36,19 @@ for sh in sh fish
   ) $status -eq 0
 end
 
+set -g LOPHIUS_DIFF_PAGER 'sed s/^/P:/'
+set -g _preview (__lophius_git_build_config status_file true file 'p> ' | string split0 | string replace -rf -- '^--preview=' '')
+for sh in sh fish
+  @test "$sh: LOPHIUS_DIFF_PAGER filters the diff" (
+    _preview_with $sh modified.txt | string match -q -- '*P:+new*'
+  ) $status -eq 0
+  @test "$sh: LOPHIUS_DIFF_PAGER filters the cached diff" (
+    _preview_with $sh staged.txt | string match -q -- '*P:+new*'
+  ) $status -eq 0
+  @test "$sh: untracked file still falls through LOPHIUS_DIFF_PAGER to LOPHIUS_CAT" (_preview_with $sh untracked.txt) = 'CAT untracked.txt'
+end
+set -g LOPHIUS_DIFF_PAGER cat
+
 set -g LOPHIUS_TREE false
 set -g _preview (__lophius_git_build_config status_file true file 'p> ' | string split0 | string replace -rf -- '^--preview=' '')
 for sh in sh fish
@@ -43,5 +57,5 @@ end
 
 cd $origin
 rm -rf $repo
-set -e LOPHIUS_CAT LOPHIUS_TREE _preview
+set -e LOPHIUS_CAT LOPHIUS_TREE LOPHIUS_DIFF_PAGER _preview
 functions -e _preview_with

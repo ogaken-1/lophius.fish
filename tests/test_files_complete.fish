@@ -97,6 +97,7 @@ printf 'old\n' >tracked
 git add tracked
 printf 'new\n' >tracked
 printf 'fresh\n' >untracked
+set -g LOPHIUS_DIFF_PAGER cat
 function _git_preview
   sh -c (string replace -a {2..} $argv[1] (__lophius_files_preview Git)) | string replace -ra -- '\e\[[0-9;]*m' ''
 end
@@ -105,6 +106,7 @@ set -l preview_untracked (_git_preview untracked)
 cd $orig
 rm -rf $dir
 functions -e _git_preview
+set -e LOPHIUS_DIFF_PAGER
 
 @test "Git lists changes under cwd with their status" (string join , $git_changes) = " D"\t"deleted"," M"\t"modified","??"\t"untracked","R "\t"renamed"
 @test "Git preview diffs a modified file" (string match -q -- '+new' $preview_tracked; and string match -q -- '-old' $preview_tracked; echo $status) = 0

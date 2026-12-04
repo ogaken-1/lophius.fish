@@ -14,6 +14,7 @@ source (status dirname)/../conf.d/lophius.fish
 
 set -g LOPHIUS_CAT 'bat --plain'
 set -g LOPHIUS_TREE 'eza -T'
+set -g LOPHIUS_DIFF_PAGER 'delta --width=$FZF_PREVIEW_COLUMNS'
 
 @test "git ls_file preview uses LOPHIUS_CAT set after conf.d" (
   _preview_of __lophius_git_build_config ls_file true file 'p> '
@@ -23,6 +24,10 @@ set -g LOPHIUS_TREE 'eza -T'
   _preview_of __lophius_git_build_config status_file true file 'p> ' | string match -q -- '*eza -T {-1}*'
 ) $status -eq 0
 
+@test "git modified_file preview uses LOPHIUS_DIFF_PAGER set after conf.d" (
+  _preview_of __lophius_git_build_config modified_file true file 'p> '
+) = '--preview=git diff --color=always -- {} | delta --width=$FZF_PREVIEW_COLUMNS'
+
 @test "dotnet csproj preview uses LOPHIUS_CAT set after conf.d" (
   _preview_of __lophius_dotnet_build_config csproj 'p> '
 ) = '--preview=bat --plain {}'
@@ -31,5 +36,5 @@ set -g LOPHIUS_TREE 'eza -T'
   _preview_of __lophius_dotnet_build_config solution 'p> '
 ) = '--preview=bat --plain {}'
 
-set -e LOPHIUS_CAT LOPHIUS_TREE
+set -e LOPHIUS_CAT LOPHIUS_TREE LOPHIUS_DIFF_PAGER
 functions -e _preview_of

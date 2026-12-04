@@ -9,6 +9,7 @@
 # === User Configuration ===
 set -q LOPHIUS_CAT; or set -g LOPHIUS_CAT 'cat'
 set -q LOPHIUS_TREE; or set -g LOPHIUS_TREE 'tree'
+set -q LOPHIUS_DIFF_PAGER; or set -g LOPHIUS_DIFF_PAGER 'cat'
 
 if [ -z "$LOPHIUS_NO_DEFAULT_BINDING" ]
   bind -M default tab lophius
