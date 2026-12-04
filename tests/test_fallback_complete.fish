@@ -1,5 +1,6 @@
 source (status dirname)/../functions/__lophius_fzf_default_opts.fish
 source (status dirname)/../functions/__lophius_fallback_complete.fish
+set -g fish_function_path (status dirname)/../functions $fish_function_path
 
 @test "__lophius_fallback_complete is defined" (functions -q __lophius_fallback_complete) $status -eq 0
 
@@ -7,6 +8,7 @@ function commandline
   contains -- -pc $argv; and echo foo
 end
 function complete
+  contains -- '__lophius_files_probe ' $argv; and return
   printf 'a\tdesc\n'
 end
 function __lophius_fzf

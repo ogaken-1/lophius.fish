@@ -13,6 +13,7 @@ pkgs.mkShellNoCC {
     fishWithPlugins
     pkgs.fzf
     pkgs.tree
+    pkgs.fd
     pkgs.just
   ];
 }

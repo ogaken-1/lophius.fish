@@ -71,7 +71,7 @@ Add repo to `inputs` of flake.
 - **kill**: Process completion
 - **docker**: Container/image/volume/network completion for common subcommands
 - **dotnet**: csproj/sln/slnx completion for `dotnet run|test --project` and `dotnet build|restore` first argument
-- **Fallback**: Falls back to fish's `complete -C` piped through fzf for unconfigured commands
+- **Fallback**: Falls back to fish's `complete -C` piped through fzf for unconfigured commands. When the fallback would list cwd files, lophius lists them recursively instead, with [fd](https://github.com/sharkdp/fd) (respecting `.gitignore`) or `find` if fd is missing.
 
 Press `?` to toggle preview in fzf.
 
