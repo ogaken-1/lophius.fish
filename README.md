@@ -105,10 +105,6 @@ set -g LOPHIUS_COMMON_OPTS --height=40% --layout=reverse
 
 ### Preview commands
 
-`LOPHIUS_CAT` (default `cat`) previews files in git and dotnet completion.
-`LOPHIUS_TREE` (default `tree`) previews untracked directories in git file completion.
-`LOPHIUS_DIFF_PAGER` (default `cat`) filters `git diff` and `git show` output in previews:
-
 ```fish
 set -g LOPHIUS_CAT 'bat --color=always --plain'
 set -g LOPHIUS_TREE 'eza -T --color=always'

@@ -38,3 +38,34 @@ set -g LOPHIUS_DIFF_PAGER 'delta --width=$FZF_PREVIEW_COLUMNS'
 
 set -e LOPHIUS_CAT LOPHIUS_TREE LOPHIUS_DIFF_PAGER
 functions -e _preview_of
+
+set -g _conf (status dirname)/../conf.d/lophius.fish
+set -l bin (mkdir -p $PWD/tmp; mktemp -d $PWD/tmp/bin.XXXXXX)
+function _detect_with -a bin
+  set -l saved_path $PATH
+  set -e -g LOPHIUS_CAT LOPHIUS_TREE LOPHIUS_DIFF_PAGER
+  set -e -U LOPHIUS_CAT LOPHIUS_TREE LOPHIUS_DIFF_PAGER
+  set -g PATH $bin
+  source $_conf
+  set -g PATH $saved_path
+  string join ' | ' -- $LOPHIUS_CAT $LOPHIUS_TREE $LOPHIUS_DIFF_PAGER
+end
+
+@test "falls back to plain commands when no fancy tool is installed" (
+  _detect_with $bin
+) = 'cat | tree | cat'
+
+touch $bin/batcat; chmod +x $bin/batcat
+@test "uses batcat when bat is installed under the Debian name" (
+  _detect_with $bin
+) = 'batcat --color=always --plain | tree | cat'
+
+touch $bin/bat $bin/eza $bin/delta; chmod +x $bin/bat $bin/eza $bin/delta
+@test "prefers bat, eza and delta when they are installed" (
+  _detect_with $bin
+) = 'bat --color=always --plain | eza -T --color=always | delta --width=$FZF_PREVIEW_COLUMNS'
+
+rm -r $bin
+set -e _conf
+set -e LOPHIUS_CAT LOPHIUS_TREE LOPHIUS_DIFF_PAGER
+functions -e _detect_with
